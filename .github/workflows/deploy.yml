@@ -17,12 +17,12 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-dotnet@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-dotnet@v5
         with:
           dotnet-version: '10.0.x'
-      - name: Install WASM Workload
-        run: dotnet workload install wasm-tools
+      - name: Restore WASM Workload for .NET 10
+        run: dotnet workload restore HelloAvalonia.Browser/HelloAvalonia.Browser.csproj
       - name: Publish Avalonia Browser App
         run: dotnet publish HelloAvalonia.Browser -c Release -o out
       - name: Add .nojekyll for _framework folder
