@@ -1,10 +1,11 @@
 ﻿<!DOCTYPE html>
 <html>
 <head>
+    <base href="./" />
     <title>HelloAvalonia</title>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" type="image/x-icon" href="./favicon.ico" />
+    <link rel="icon" type="image/x-icon" href="favicon.ico" />
     <link rel="stylesheet" href="app.css" />
 </head>
 <body>
@@ -25,9 +26,21 @@
     <script>
             window.addEventListener('error', function (e) {
                 var el = document.getElementById('progress-text');
-                if (el) el.textContent = 'Load Error: ' + (e.message || 'Script failed');
+                if (!el) return;
+
+                var target = e.target;
+                var url = '';
+                if (target instanceof HTMLScriptElement) {
+                    url = target.src;
+                } else if (target instanceof HTMLLinkElement) {
+                    url = target.href;
+                }
+
+                el.textContent = url
+                    ? 'Failed to load: ' + url
+                    : 'JS Error: ' + (e.message || 'Unknown');
             }, true);
     </script>
-    <script type="module" src="./main.js?v=2"></script>
+    <script type="module" src="./main.js?v=3"></script>
 </body>
 </html>
