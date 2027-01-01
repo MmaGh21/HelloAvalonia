@@ -22,6 +22,12 @@
             </div>
         </div>
     </div>
-    <script type="module" src="./main.js"></script>
+    <script>
+            window.addEventListener('error', function (e) {
+                var el = document.getElementById('progress-text');
+                if (el) el.textContent = 'Load Error: ' + (e.message || 'Script failed');
+            }, true);
+    </script>
+    <script type="module" src="./main.js?v=2"></script>
 </body>
 </html>
