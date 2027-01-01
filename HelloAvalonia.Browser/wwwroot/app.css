@@ -1,58 +1,81 @@
-﻿/* HTML styles for the splash screen */
-.avalonia-splash {
-    position: absolute;
-    height: 100%;
+﻿html, body {
+    margin: 0;
+    padding: 0;
     width: 100%;
-    background: white;
-    font-family: 'Outfit', sans-serif;
+    height: 100%;
+    overflow: hidden;
+    background-color: #1e1e2e;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+#out {
+    width: 100%;
+    height: 100%;
+}
+
+#avalonia-splash {
+    display: flex;
     justify-content: center;
     align-items: center;
+    width: 100%;
+    height: 100%;
+    color: #cdd6f4;
+}
+
+.splash-content {
     display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    width: 260px;
+}
+
+.splash-logo {
+    width: 48px;
+    height: 48px;
+}
+
+.progress-track {
+    width: 100%;
+    height: 6px;
+    background-color: #313244;
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    width: 0%;
+    height: 100%;
+    background-color: #89b4fa;
+    border-radius: 3px;
+    transition: width 0.15s ease-out;
+}
+
+
+.progress-label {
+    font-size: 13px;
+    color: #a6adc8;
+}
+
+/* Avalonia adds 'splash-close' to #avalonia-splash once the first frame renders */
+#avalonia-splash.splash-close {
+    display: none !important;
     pointer-events: none;
 }
 
-/* Light theme styles */
-@media (prefers-color-scheme: light) {
-    .avalonia-splash {
-        background: white;
+    #avalonia-splash.splash-close * {
+        animation: none !important;
     }
 
-    .avalonia-splash h2 {
-        color: #1b2a4e;
-    }
-
-    .avalonia-splash a {
-        color: #0D6EFD;
-    }
+.progress-fill {
+    width: 0%;
+    height: 100%;
+    background-color: #89b4fa;
+    border-radius: 3px;
+    transition: width 0.2s ease-out;
 }
 
-@media (prefers-color-scheme: dark) {
-    .avalonia-splash {
-        background: #1b2a4e;
-    }
-
-    .avalonia-splash h2 {
-        color: white;
-    }
-
-    .avalonia-splash a {
-        color: white;
-    }
-}
-
-.avalonia-splash h2 {
-    font-weight: 400;
-    font-size: 1.5rem;
-}
-
-.avalonia-splash a {
-    text-decoration: none;
-    font-size: 2.5rem;
-    display: block;   
-}
-
-.avalonia-splash.splash-close {
-    transition: opacity 200ms, display 200ms;
-    display: none;
-    opacity: 0;
+#avalonia-splash.splash-close {
+    display: none !important;
+    pointer-events: none;
 }
